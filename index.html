@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q CEL15 STORE</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-q">Q</span><span class="logo-rest"> CEL15</span><span class="logo-store"> STORE</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Início</a></li>
+    <li><a href="#" onclick="showPage('produtos')" class="nav-link" data-page="produtos">Artigos</a></li>
+    <li><a href="#" onclick="showPage('pagamento')" class="nav-link" data-page="pagamento">Pagamento</a></li>
+    <li><a href="#" onclick="openLogin()" class="nav-link admin-btn"><i class="fa fa-lock"></i> Admin</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ========== PAGE 1: HOME ========== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <p class="hero-tag">🇲🇿 A Sua Loja Online</p>
+      <h1 class="hero-title">
+        <span class="hero-q">Q</span> CEL15<br/><span class="hero-store">STORE</span>
+      </h1>
+      <p class="hero-sub">Smartphones · Acessórios · Roupas(Fenininas&Masculinos) · Electrónica</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('produtos')">Ver Artigos <i class="fa fa-arrow-right"></i></button>
+        <button class="btn-outline" onclick="showPage('pagamento')">Formas de Pagamento</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-inner">
+            <i class="fa fa-mobile-screen-button"></i>
+          </div>
+        </div>
+      </div>
+      <div class="orbit orbit-1"></div>
+      <div class="orbit orbit-2"></div>
+      <div class="orbit orbit-3"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="about" id="sobre">
+    <div class="section-label">SOBRE NÓS</div>
+    <h2 class="section-title">Quem Somos</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-icon"><i class="fa fa-store"></i></div>
+        <h3>A Nossa Loja</h3>
+        <p>A <strong>Q CEL15 STORE</strong> é uma loja online moçambicana da actualidade especializada na venda de roupas,telemóveis, acessórios e electrónica. Trazemos os melhores produtos tecnológicos com preços acessíveis e entrega em Maputo.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon"><i class="fa fa-truck-fast"></i></div>
+        <h3>Entrega Rápida</h3>
+        <p>Entregamos os seus produtos com rapidez e segurança. A nossa equipa está sempre pronta para garantir que o seu pedido chegue em perfeitas condições à sua porta.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon"><i class="fa fa-headset"></i></div>
+        <h3>Suporte 24/7</h3>
+        <p>A nossa equipa de suporte está disponível todos os dias, excepto nos domingos para responder às suas dúvidas e garantir a melhor experiência de compra possível.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon"><i class="fa fa-shield-halved"></i></div>
+        <h3>Compra Segura</h3>
+        <p>Garantimos transacções 100% seguras. Os seus dados estão protegidos e os pagamentos são processados de forma transparente e confiável.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat-item">
+      <span class="stat-number">500+</span>
+      <span class="stat-label">Produtos</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">2000+</span>
+      <span class="stat-label">Clientes</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">5★</span>
+      <span class="stat-label">Avaliação</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">MZ</span>
+      <span class="stat-label">Entrega Nacional</span>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Pronto para comprar?</h2>
+    <p>Explore o nosso catálogo e encontre o produto ideal para si.</p>
+    <button class="btn-primary large" onclick="showPage('produtos')">Ver Todos os Artigos <i class="fa fa-chevron-right"></i></button>
+  </section>
+
+</div>
+
+<!-- ========== PAGE 2: PRODUTOS ========== -->
+<div id="page-produtos" class="page">
+
+  <section class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="section-label">CATÁLOGO</div>
+    <h2 class="section-title">Os Nossos Artigos</h2>
+    <p class="page-header-sub">Escolha entre os melhores produtos</p>
+  </section>
+
+  <!-- Admin toolbar (visível só quando logado) -->
+  <div class="admin-toolbar" id="adminToolbar">
+    <div class="admin-toolbar-inner">
+      <span><i class="fa fa-user-shield"></i> Modo Administrador Activo</span>
+      <button class="btn-add-product" onclick="openAddProduct()"><i class="fa fa-plus"></i> Adicionar Artigo</button>
+      <button class="btn-logout" onclick="logout()"><i class="fa fa-right-from-bracket"></i> Sair</button>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
+    <button class="filter-btn" onclick="filterProducts('telemóveis', this)">📱 Telemóveis</button>
+    <button class="filter-btn" onclick="filterProducts('acessórios', this)">🎧 Acessórios</button>
+    <button class="filter-btn" onclick="filterProducts('🩳👚Roupas', this)">🩳👚Roupas</button>
+    <button class="filter-btn" onclick="filterProducts('outros', this)">🔌 Outros</button>
+  </div>
+
+  <!-- Grid de Produtos -->
+  <div class="products-grid" id="productsGrid">
+    <!-- Produtos carregados via JS -->
+  </div>
+
+</div>
+
+<!-- ========== PAGE 3: PAGAMENTO ========== -->
+<div id="page-pagamento" class="page">
+
+  <section class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="section-label">PAGAMENTOS</div>
+    <h2 class="section-title">Formas de Pagamento</h2>
+    <p class="page-header-sub">Escolha o método mais conveniente para si</p>
+  </section>
+
+  <div class="payment-wrapper">
+
+    <!-- Bancário -->
+    <div class="payment-card bank-card">
+      <div class="payment-icon-wrap bank">
+        <i class="fa fa-building-columns"></i>
+      </div>
+      <h3>Transferência Bancária</h3>
+      <p class="payment-desc">Realize o pagamento directamente via transferência bancária. Envie o comprovativo após a transferência.</p>
+      <div class="bank-details">
+        <div class="bank-row"><span>Banco:</span><strong>Millennium BIM</strong></div>
+        <div class="bank-row"><span>Nome:</span><strong>Marcelino Maheme</strong></div>
+        <div class="bank-row"><span>NIB:</span><strong>124 052 255 </strong></div>
+      
+      </div>
+      <div class="payment-note"><i class="fa fa-circle-info"></i> Envie o comprovativo para o nosso WhatsApp ou email.</div>
+    </div>
+
+  
+
+    <!-- M-Pesa -->
+    <div class="payment-card mpesa-card">
+      <div class="payment-icon-wrap mpesa">
+        <i class="fa fa-mobile-screen-button"></i>
+      </div>
+      <h3>M-Pesa</h3>
+      <p class="payment-desc">Pague facilmente usando a sua carteira M-Pesa da Vodacom. Rápido, simples e seguro.</p>
+      <div class="mpesa-steps">
+        <div class="step"><span class="step-num">1</span> Abra o menu M-Pesa no seu telemóvel e Digite *150#</div>
+        <div class="step"><span class="step-num">2</span> Seleccione "Enviar Dinheiro"</div>
+        <div class="step"><span class="step-num">3</span> Introduza o número:<strong class="highlight-num">84 886 7277</strong></div>
+        <div class="step"><span class="step-num">4</span> Introduza o valor e confirme</div>
+        <div class="step"><span class="step-num">5</span> Envie o recibo para confirmação</div>
+      </div>
+      <div class="payment-logo mpesa-logo">M-PESA <span>by Vodacom</span></div>
+    </div>
+
+    <!-- e-Mola / M-Kesh -->
+    <div class="payment-card emola-card">
+      <div class="payment-icon-wrap emola">
+        <i class="fa fa-wallet"></i>
+      </div>
+      <h3>e-Mola / M-Kesh</h3>
+      <p class="payment-desc">Aceito pagamentos via e-Mola (Movitel) e M-Kesh (Mcel). Escolha a sua operadora preferida.</p>
+      <div class="dual-pay">
+        <div class="dual-item emola-item">
+          <div class="dual-title">🔵 e-Mola</div>
+          <div class="dual-num">86 284 3338</div>
+          <div class="dual-op">Movitel</div>
+        </div>
+        <div class="dual-divider"></div>
+        <div class="dual-item mkesh-item">
+          <div class="dual-title">🟡 M-Kesh</div>
+          <div class="dual-num">83 467 0903</div>
+          <div class="dual-op">Mcel</div>
+        </div>
+      </div>
+      <div class="payment-note"><i class="fa fa-circle-info"></i> Após o pagamento, envie o comprovativo para confirmar a sua encomenda.</div>
+    </div>
+
+  </div>
+
+  <!-- Contacto -->
+  <div class="contact-strip">
+    <h3><i class="fa fa-envelope"></i> Envie o seu comprovativo</h3>
+    <div class="contact-methods">
+      <div class="contact-item"><i class="fab fa-whatsapp"></i> WhatsApp: <strong>+258 84 886 7277</strong></div>
+      <div class="contact-item"><i class="fa fa-envelope"></i> Email: <strong>qcel15store@gmail.com</strong></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="logo-q">Q</span><span class="logo-rest"> CEL15</span><span class="logo-store"> STORE</span>
+    </div>
+    <p class="footer-sub">A sua loja Online 🇲🇿</p>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Início</a>
+      <a href="#" onclick="showPage('produtos')">Artigos</a>
+      <a href="#" onclick="showPage('pagamento')">Pagamento</a>
+    </div>
+    <p class="footer-copy">© 2026 Q CEL15 STORE. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- ========== MODAL: LOGIN ADMIN ========== -->
+<div class="modal-overlay" id="loginModal" onclick="closeLoginOutside(event)">
+  <div class="modal login-modal">
+    <button class="modal-close" onclick="closeLogin()"><i class="fa fa-xmark"></i></button>
+    <div class="modal-icon"><i class="fa fa-user-shield"></i></div>
+    <h2>Acesso Administrador</h2>
+    <p class="modal-sub">Apenas administradores autorizados</p>
+    <div class="form-group">
+      <label>Utilizador</label>
+      <input type="text" id="adminUser" placeholder="Nome de utilizador" autocomplete="off"/>
+    </div>
+    <div class="form-group">
+      <label>Palavra-passe</label>
+      <div class="pass-wrap">
+        <input type="password" id="adminPass" placeholder="Palavra-passe" onkeydown="if(event.key==='Enter')doLogin()"/>
+        <button class="toggle-pass" onclick="togglePass()"><i class="fa fa-eye" id="eyeIcon"></i></button>
+      </div>
+    </div>
+    <div class="login-error" id="loginError">Credenciais incorrectas. Tente novamente.</div>
+    <button class="btn-primary full" onclick="doLogin()">Entrar <i class="fa fa-arrow-right"></i></button>
+    <p class="login-hint">⚠️ Acesso restrito a administradores.</p>
+  </div>
+</div>
+
+<!-- ========== MODAL: ADICIONAR / EDITAR PRODUTO ========== -->
+<div class="modal-overlay" id="productModal" onclick="closeProductOutside(event)">
+  <div class="modal product-modal">
+    <button class="modal-close" onclick="closeProductModal()"><i class="fa fa-xmark"></i></button>
+    <h2 id="productModalTitle">Adicionar Artigo</h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome do Artigo</label>
+        <input type="text" id="pNome" placeholder="Ex: Samsung Galaxy A15"/>
+      </div>
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="pCategoria">
+          <option value="telemóveis">📱 Telemóveis</option>
+          <option value="acessórios">🎧 Acessórios</option>
+          <option value="Roupas"> Roupas</option>
+          <option value="outros">🔌 Outros</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Preço (MZN)</label>
+        <input type="number" id="pPreco" placeholder="Ex: 12500"/>
+      </div>
+      <div class="form-group">
+        <label>Preço Antigo (opcional)</label>
+        <input type="number" id="pPrecoOld" placeholder="Ex: 15000"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Descrição</label>
+      <textarea id="pDesc" placeholder="Descrição do produto, especificações..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Emoji / Ícone do Produto</label>
+      <input type="text" id="pEmoji" placeholder="Ex: 📱 ou 🎧"/>
+    </div>
+    <div class="form-group">
+      <label>Disponibilidade</label>
+      <select id="pStock">
+        <option value="disponivel">✅ Disponível</option>
+        <option value="esgotado">❌ Esgotado</option>
+        <option value="encomenda">📦 Por Encomenda</option>
+      </select>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-outline" onclick="closeProductModal()">Cancelar</button>
+      <button class="btn-primary" onclick="saveProduct()">Guardar Artigo <i class="fa fa-check"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: DETALHE PRODUTO ========== -->
+<div class="modal-overlay" id="detailModal" onclick="closeDetailOutside(event)">
+  <div class="modal detail-modal">
+    <button class="modal-close" onclick="closeDetailModal()"><i class="fa fa-xmark"></i></button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<i class="fa fa-store"></i>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<div class="form-group">
+  <label>Foto do Produto</label>
+  <div class="upload-area" id="uploadArea" onclick="document.getElementById('pFotoFile').click()">
+    <div class="upload-preview" id="uploadPreview">
+      <i class="fa fa-cloud-arrow-up"></i>
+      <span>Clique para escolher a foto</span>
+      <small>Telemóvel ou computador · JPG, PNG, WEBP</small>
+    </div>
+    <img id="uploadPreviewImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:10px;" />
+  </div>
+  <input type="file" id="pFotoFile" accept="image/*" style="display:none" onchange="previewUpload(this)" />
+  <input type="hidden" id="pImagem" />
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
